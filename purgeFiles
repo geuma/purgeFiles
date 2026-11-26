@@ -330,12 +330,18 @@ def purge(directory, pattern, ages, force):
                 keeper = True
 
         else:
-            # Keep the newest remaining item while retention ages
-            # are still being processed.
-            if not completed_desired_ages:
-                keeper = True
-            else:
-                delete_file(file_entry, force)
+            # Always keep the newest matching item.
+            if completed_desired_ages:
+                file_age_days = convert_epoch_to_age(file_age)
+
+                print(
+                    f"{file_entry[2]}: keeping newest item of age "
+                    f"{file_age_days} days"
+                )
+
+                continue
+
+            keeper = True
 
         if keeper:
             file_age_days = convert_epoch_to_age(file_age)
